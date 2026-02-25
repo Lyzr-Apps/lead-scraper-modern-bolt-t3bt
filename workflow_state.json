@@ -1,0 +1,65 @@
+{
+  "app_name": "Lead Scraping Assistant",
+  "created_at": "2026-02-25",
+  "agents": {
+    "Lead Research Agent": {
+      "agent_id": "699f069a32f194e3b7d6ceef",
+      "node_id": "research_agent",
+      "role": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": []
+    },
+    "Email Validation Agent": {
+      "agent_id": "699f069a32f194e3b7d6cef1",
+      "node_id": "validation_agent",
+      "role": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": []
+    },
+    "Lead Categorization Agent": {
+      "agent_id": "699f069a663a82c0405ecd54",
+      "node_id": "categorization_agent",
+      "role": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": []
+    },
+    "Lead Pipeline Manager": {
+      "agent_id": "699f06b1f2b62a5079543358",
+      "node_id": "manager_agent",
+      "role": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699f069a32f194e3b7d6ceef",
+        "699f069a32f194e3b7d6cef1",
+        "699f069a663a82c0405ecd54"
+      ],
+      "tools": []
+    },
+    "Email Delivery Agent": {
+      "agent_id": "699f06cb80c47eaf055eba6d",
+      "node_id": "email_agent",
+      "role": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"]
+    }
+  },
+  "agent_ids": [
+    "699f069a32f194e3b7d6ceef",
+    "699f069a32f194e3b7d6cef1",
+    "699f069a663a82c0405ecd54",
+    "699f06b1f2b62a5079543358",
+    "699f06cb80c47eaf055eba6d"
+  ],
+  "response_schemas": [
+    "response_schemas/lead_research_agent_response.json",
+    "response_schemas/email_validation_agent_response.json",
+    "response_schemas/lead_categorization_agent_response.json",
+    "response_schemas/lead_pipeline_manager_response.json",
+    "response_schemas/email_delivery_agent_response.json"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Search Criteria",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Lead Pipeline Manager",
+        "nodeCategory": "agent",
+        "agent_id": "699f06b1f2b62a5079543358",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": [
+          "699f069a32f194e3b7d6ceef",
+          "699f069a32f194e3b7d6cef1",
+          "699f069a663a82c0405ecd54"
+        ]
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Lead Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f069a32f194e3b7d6ceef",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true
+      },
+      {
+        "id": "validation_agent",
+        "type": "Agent",
+        "label": "Email Validation Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f069a32f194e3b7d6cef1",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.1,
+        "top_p": 1,
+        "is_sub_agent": true
+      },
+      {
+        "id": "categorization_agent",
+        "type": "Agent",
+        "label": "Lead Categorization Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f069a663a82c0405ecd54",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true
+      },
+      {
+        "id": "email_agent",
+        "type": "Agent",
+        "label": "Email Delivery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f06cb80c47eaf055eba6d",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Lead List Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "research_agent" },
+      { "source": "manager_agent", "target": "validation_agent" },
+      { "source": "manager_agent", "target": "categorization_agent" },
+      { "source": "manager_agent", "target": "email_agent" },
+      { "source": "manager_agent", "target": "output_node" },
+      { "source": "email_agent", "target": "output_node" }
+    ]
+  },
+  "agents": {
+    "lead_research_agent": {
+      "agent_id": "699f069a32f194e3b7d6ceef",
+      "name": "Lead Research Agent",
+      "description": "Searches the web for potential leads matching user criteria (industry, role, location); extracts names, companies, emails, websites",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "role": "sub_agent",
+      "tools": [],
+      "response_schema_file": "response_schemas/lead_research_agent_response.json"
+    },
+    "email_validation_agent": {
+      "agent_id": "699f069a32f194e3b7d6cef1",
+      "name": "Email Validation Agent",
+      "description": "Validates extracted email addresses for format correctness, domain existence, and deliverability likelihood; flags invalid entries",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.1,
+      "top_p": 1,
+      "role": "sub_agent",
+      "tools": [],
+      "response_schema_file": "response_schemas/email_validation_agent_response.json"
+    },
+    "lead_categorization_agent": {
+      "agent_id": "699f069a663a82c0405ecd54",
+      "name": "Lead Categorization Agent",
+      "description": "Categorizes validated leads by industry, job role, company size, and assigns priority scores (hot/warm/cold) based on relevance to user criteria",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "role": "sub_agent",
+      "tools": [],
+      "response_schema_file": "response_schemas/lead_categorization_agent_response.json"
+    },
+    "lead_pipeline_manager": {
+      "agent_id": "699f06b1f2b62a5079543358",
+      "name": "Lead Pipeline Manager",
+      "description": "Coordinates lead research, email validation, and categorization sub-agents; aggregates results into a structured lead list",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "role": "manager",
+      "managed_agents": [
+        "699f069a32f194e3b7d6ceef",
+        "699f069a32f194e3b7d6cef1",
+        "699f069a663a82c0405ecd54"
+      ],
+      "tools": [],
+      "response_schema_file": "response_schemas/lead_pipeline_manager_response.json"
+    },
+    "email_delivery_agent": {
+      "agent_id": "699f06cb80c47eaf055eba6d",
+      "name": "Email Delivery Agent",
+      "description": "Composes a well-formatted email containing the organized lead list and sends it to the user's specified Gmail address",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "role": "independent",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/email_delivery_agent_response.json"
+    }
+  }
+}

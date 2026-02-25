@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Delivery Agent",
+  "agent_id": "699f06cb80c47eaf055eba6d",
+  "description": "Composes a well-formatted email containing the organized lead list and sends it to the user's specified Gmail address",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient": "string",
+    "subject": "string",
+    "send_status": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipient": "sample string",
+    "subject": "sample string",
+    "send_status": "sample string",
+    "message": "sample string"
+  }
+}

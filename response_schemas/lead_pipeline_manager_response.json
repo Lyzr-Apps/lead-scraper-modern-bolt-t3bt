@@ -1,0 +1,82 @@
+{
+  "agent_name": "Lead Pipeline Manager",
+  "agent_id": "699f06b1f2b62a5079543358",
+  "description": "Coordinates lead research, email validation, and categorization sub-agents; aggregates results into a structured lead list",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "categorized_leads": [
+      {
+        "name": "string",
+        "email": "string",
+        "company": "string",
+        "role": "string",
+        "website": "string",
+        "location": "string",
+        "industry": "string",
+        "linkedin_url": "string",
+        "description": "string",
+        "validation_status": "string",
+        "confidence_score": "number",
+        "priority": "string",
+        "relevance_score": "number",
+        "company_size": "string",
+        "industry_category": "string",
+        "role_category": "string"
+      }
+    ],
+    "total_leads_found": "number",
+    "total_validated": "number",
+    "priority_breakdown": {
+      "hot": "number",
+      "warm": "number",
+      "cold": "number"
+    },
+    "search_criteria_used": {
+      "industry": "string",
+      "role": "string",
+      "location": "string",
+      "keywords": "string",
+      "lead_count": "number"
+    },
+    "pipeline_summary": "string"
+  },
+  "example_response": {
+    "categorized_leads": [
+      {
+        "name": "sample string",
+        "email": "sample string",
+        "company": "sample string",
+        "role": "sample string",
+        "website": "sample string",
+        "location": "sample string",
+        "industry": "sample string",
+        "linkedin_url": "sample string",
+        "description": "sample string",
+        "validation_status": "sample string",
+        "confidence_score": 0,
+        "priority": "sample string",
+        "relevance_score": 0,
+        "company_size": "sample string",
+        "industry_category": "sample string",
+        "role_category": "sample string"
+      }
+    ],
+    "total_leads_found": 0,
+    "total_validated": 0,
+    "priority_breakdown": {
+      "hot": 0,
+      "warm": 0,
+      "cold": 0
+    },
+    "search_criteria_used": {
+      "industry": "sample string",
+      "role": "sample string",
+      "location": "sample string",
+      "keywords": "sample string",
+      "lead_count": 0
+    },
+    "pipeline_summary": "sample string"
+  }
+}
